@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "score_range": [0.0, 1.0],
+  "component_weights": {
+    "source_credibility": 0.1666666667,
+    "geographic_relevance": 0.1666666667,
+    "temporal_relevance": 0.1666666667,
+    "nlp_extraction_confidence": 0.1666666667,
+    "evidence_specificity": 0.1666666667,
+    "independent_corroboration": 0.1666666667
+  },
+  "minimum_scored_dimensions": 4,
+  "required_scored_dimensions": [
+    "source_credibility",
+    "geographic_relevance",
+    "evidence_specificity"
+  ],
+  "source_credibility": {
+    "scores_by_source_identifier": {
+      "news": 0.9,
+      "hiking_sources": 0.85,
+      "tripadvisor": 0.7,
+      "facebook": 0.5
+    },
+    "rationale": "Retains the project's existing explicitly stated provisional source priors for comparability; these are not independently validated truth probabilities and are not optimized on the small dataset."
+  },
+  "temporal_relevance": {
+    "half_life_days": 30,
+    "precision_factors": {
+      "exact": 1.0,
+      "approximate": 0.7,
+      "date_only": 0.85,
+      "month": 0.55,
+      "year": 0.35,
+      "unknown": null
+    },
+    "formula": "precision_factor * 2 ** (-age_days / half_life_days)",
+    "publication_date_is_incident_date": false
+  },
+  "geographic_relevance": {
+    "scores": {
+      "exact_trail": 1.0,
+      "known_trail_section": 0.85,
+      "nearby_area": 0.65,
+      "broad_region": 0.4,
+      "unknown": null
+    },
+    "requires_explicit_relation_for_non_exact": true
+  },
+  "evidence_specificity": {
+    "scores": {
+      "direct_observation": 0.9,
+      "news_incident": 0.85,
+      "general_trail_condition": 0.6,
+      "historical_reference": 0.5,
+      "opinion_or_speculation": 0.3,
+      "unknown": null,
+      "duplicate_or_repeated_content": null
+    }
+  },
+  "corroboration": {
+    "similarity_threshold": 0.9,
+    "minimum_text_length_for_similarity": 40,
+    "maximum_incident_date_difference_days": 7,
+    "independent_count_score_formula": "independent_count / (independent_count + 1)",
+    "independence_requires": [
+      "same_hazard_id",
+      "compatible_geographic_relevance",
+      "compatible_incident_temporal_evidence",
+      "different_source_identifiers",
+      "distinct_source_reference",
+      "distinct_author_identity"
+    ],
+    "missing_independence_metadata_status": "uncertain"
+  },
+  "composite_score": {
+    "formula": "sum(weight_i * score_i for available dimensions) / sum(weight_i for available dimensions)",
+    "insufficient_evidence_when": "fewer than minimum_scored_dimensions are available or a required scored dimension is missing",
+    "duplicate_records_receive_no_composite_score": true
+  },
+  "nlp": {
+    "score_kind": "zero_shot_model_score",
+    "calibrated_probability": false,
+    "dimension_note": "Used only as extraction confidence, not hazard occurrence probability."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "sources": {
+    "weather": {
+      "name": "Weather data",
+      "type": "environmental",
+      "implemented": true,
+      "description": "Live or historical weather observations and forecasts."
+    },
+    "terrain": {
+      "name": "Terrain conditions",
+      "type": "geographical",
+      "implemented": true,
+      "description": "Trail coordinates, elevation, slope, terrain text, and later route-segment GIS fields."
+    },
+    "historical_disaster_records": {
+      "name": "Historical disaster records",
+      "type": "historical",
+      "implemented": true,
+      "description": "Collected and structured historical hazard-event records. Provenance must be verified before operational use."
+    },
+    "social_media_posts": {
+      "name": "Social media posts",
+      "type": "social",
+      "implemented": true,
+      "description": "Social posts, including the collected Facebook dataset."
+    },
+    "news_articles": {
+      "name": "News articles",
+      "type": "news",
+      "implemented": true,
+      "description": "Collected and structured news articles."
+    },
+    "hiking_reviews": {
+      "name": "Hiking reviews",
+      "type": "review",
+      "implemented": true,
+      "description": "TripAdvisor, AllTrails, hiking-source, and similar trail reviews."
+    },
+    "collected_user_reports": {
+      "name": "Collected user reports",
+      "type": "crowdsourced",
+      "implemented": false,
+      "description": "Google Form or other collected hiker reports. No structured Google Form dataset is currently in the repository."
+    },
+    "ecological_records": {
+      "name": "Ecological records",
+      "type": "ecological",
+      "implemented": false,
+      "description": "Authoritative Sri Lankan species presence, sighting, habitat, and trail evidence."
+    },
+    "maintenance_records": {
+      "name": "Maintenance records",
+      "type": "operational",
+      "implemented": false,
+      "description": "Trail maintenance inspections, closures, damage reports, and valid-until dates."
+    },
+    "park_authority": {
+      "name": "Park authority",
+      "type": "authoritative",
+      "implemented": false,
+      "description": "Official park or protected-area authority notices and closures."
+    },
+    "facebook": {
+      "name": "Facebook",
+      "type": "social_dataset",
+      "implemented": true,
+      "description": "Facebook worksheet under the collected social-media source."
+    },
+    "tripadvisor": {
+      "name": "TripAdvisor",
+      "type": "review_dataset",
+      "implemented": true,
+      "description": "TripAdvisor worksheet under the hiking-review source."
+    },
+    "hiking_sources": {
+      "name": "Hiking sources",
+      "type": "review_dataset",
+      "implemented": true,
+      "description": "Collected hiking portal or specialist review worksheet."
+    }
+  },
+  "aliases": {
+    "facebook": "social_media_posts",
+    "tripadvisor": "hiking_reviews",
+    "hiking_sources": "hiking_reviews",
+    "news": "news_articles",
+    "social_media": "social_media_posts",
+    "user_reports": "collected_user_reports"
+  }
+}

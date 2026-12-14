@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "supported_evidence_bases": [
+    "authoritative_external_research",
+    "local_historical_evidence",
+    "observed_trail_evidence"
+  ],
+  "supported_relationship_overrides": {},
+  "feature_bindings": {
+    "temperature_c": {
+      "source": "weather_service",
+      "field": "temperature_c",
+      "value_kind": "forecast"
+    },
+    "apparent_temperature_c": {
+      "source": "weather_service",
+      "field": "feels_like_c",
+      "value_kind": "forecast"
+    },
+    "relative_humidity_pct": {
+      "source": "weather_service",
+      "field": "humidity",
+      "value_kind": "forecast"
+    },
+    "precipitation_sum_mm": {
+      "source": "weather_service",
+      "field": "precipitation_mm",
+      "value_kind": "forecast"
+    },
+    "precipitation_probability": {
+      "source": "weather_service",
+      "field": "rain_chance",
+      "value_kind": "forecast"
+    },
+    "wind_speed_kmh": {
+      "source": "weather_service",
+      "field": "wind_speed_kmh",
+      "value_kind": "forecast"
+    },
+    "wind_gust_kmh": {
+      "source": "weather_service",
+      "field": "wind_gust_kmh",
+      "value_kind": "forecast"
+    },
+    "slope_degrees": {
+      "source": "trail_catalog",
+      "field": "slope_degrees",
+      "value_kind": "static_catalog"
+    }
+  },
+  "social_evidence_policy": {
+    "eligible_reliability_status": "scored",
+    "eligible_geographic_status": "exact_trail",
+    "require_incident_temporal_relevance": true,
+    "duplicate_statuses": [
+      "duplicate_or_repeated",
+      "duplicate_or_repeated_content"
+    ],
+    "reliability_score_threshold": null,
+    "notes": [
+      "Reliability scores are evidence-quality metadata, not risk or occurrence probability.",
+      "Publication dates must never substitute for incident dates.",
+      "NLP mentions remain unverified unless independently verified in the evidence record."
+    ]
+  },
+  "evaluation_policy": {
+    "hazard_thresholds": {},
+    "feature_presence_is_hazard_confirmation": false,
+    "conflict_policy": "report_all_conflicting_values_without_source_precedence",
+    "ecological_weather_or_terrain_inference": false
+  }
+}

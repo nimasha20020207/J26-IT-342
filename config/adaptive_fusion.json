@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "strategy_definitions": {
+    "environmental_only": {
+      "required_source_groups": ["environmental"],
+      "allowed_source_groups": ["environmental"],
+      "minimum_feature_groups": {
+        "environmental": 1,
+        "terrain": 0
+      },
+      "minimum_verified_social_records": 0
+    },
+    "terrain_environment": {
+      "required_source_groups": ["environmental", "terrain"],
+      "allowed_source_groups": ["environmental", "terrain"],
+      "minimum_feature_groups": {
+        "environmental": 1,
+        "terrain": 1
+      },
+      "minimum_verified_social_records": 0
+    },
+    "social_only": {
+      "required_source_groups": ["social"],
+      "allowed_source_groups": ["social"],
+      "minimum_feature_groups": {
+        "environmental": 0,
+        "terrain": 0
+      },
+      "minimum_verified_social_records": 1
+    },
+    "environmental_social": {
+      "required_source_groups": ["environmental", "social"],
+      "allowed_source_groups": ["environmental", "social"],
+      "minimum_feature_groups": {
+        "environmental": 1,
+        "terrain": 0
+      },
+      "minimum_verified_social_records": 1
+    },
+    "evidence_insufficient": {
+      "required_source_groups": [],
+      "allowed_source_groups": [],
+      "minimum_feature_groups": {
+        "environmental": 0,
+        "terrain": 0
+      },
+      "minimum_verified_social_records": 0
+    }
+  },
+  "source_groups": {
+    "environmental": ["weather"],
+    "terrain": ["terrain"],
+    "social": [
+      "social_media_posts",
+      "hiking_reviews",
+      "news_articles",
+      "collected_user_reports"
+    ],
+    "historical": ["historical_disaster_records"],
+    "ecological": ["ecological_records"],
+    "operational": ["maintenance_records", "park_authority"]
+  },
+  "evidence_policy": {
+    "eligible_rule_statuses": ["SUPPORTED"],
+    "social_reliability_status": "scored",
+    "require_exact_trail_geography": true,
+    "require_incident_temporal_relevance": true,
+    "require_verified_incident": true,
+    "minimum_reliability_score": null,
+    "publication_date_substitution_allowed": false,
+    "duplicate_reports_are_independent": false
+  },
+  "hazards": {
+    "HZ-WTH-001": {"strategy": "environmental_only", "required_sources": ["weather"]},
+    "HZ-WTH-002": {"strategy": "environmental_only", "required_sources": ["weather"]},
+    "HZ-WTH-003": {"strategy": "environmental_only", "required_sources": ["weather"]},
+    "HZ-WTH-004": {"strategy": "environmental_only", "required_sources": ["weather"]},
+    "HZ-WTH-005": {"strategy": "environmental_only", "required_sources": ["weather"]},
+    "HZ-TEN-001": {"strategy": "terrain_environment", "required_sources": ["weather", "terrain"]},
+    "HZ-TEN-002": {"strategy": "terrain_environment", "required_sources": ["weather", "terrain"]},
+    "HZ-TEN-003": {"strategy": "terrain_environment", "required_sources": ["weather", "terrain"]},
+    "HZ-TEN-004": {"strategy": "terrain_environment", "required_sources": ["weather", "terrain"]},
+    "HZ-TEN-005": {"strategy": "terrain_environment", "required_sources": ["weather", "terrain"]},
+    "HZ-TEN-006": {"strategy": "terrain_environment", "required_sources": ["weather", "terrain"]},
+    "HZ-TEN-007": {"strategy": "terrain_environment", "required_sources": ["weather", "terrain"]},
+    "HZ-ECO-001": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-002": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-003": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-004": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-005": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-006": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-007": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-008": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-009": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-010": {"strategy": "social_only", "required_sources": []},
+    "HZ-ECO-011": {"strategy": "social_only", "required_sources": []},
+    "HZ-OPS-001": {"strategy": "social_only", "required_sources": []},
+    "HZ-OPS-002": {"strategy": "environmental_social", "required_sources": ["weather"]},
+    "HZ-OPS-003": {"strategy": "social_only", "required_sources": []},
+    "HZ-OPS-004": {"strategy": "social_only", "required_sources": []}
+  },
+  "limitations": [
+    "No Phase 4 relationship is validated; only SUPPORTED Phase 5 rules can make an assessment eligible.",
+    "Reliability scores are evidence-quality metadata and are not hazard probabilities.",
+    "No fusion weights, composite scores, or probability calibration are configured.",
+    "Ecological assessments may use only verified, species-specific trail evidence; weather and terrain are excluded."
+  ]
+}

@@ -131,3 +131,22 @@ class HazardTaxonomyEntryResponse(BaseModel):
 class HazardTaxonomyResponse(BaseModel):
     version: str
     hazards: list[HazardTaxonomyEntryResponse]
+    sources: dict[str, Any]
+    source_aliases: dict[str, str]
+    feature_audit: dict[str, list[dict[str, Any]]]
+    ecological_evidence: dict[str, Any]
+
+
+class EvidenceTemporalModelResponse(BaseModel):
+    schema_version: str
+    temporal_precision_types: list[str]
+    evidence_status_types: list[str]
+    verification_status_types: list[str]
+    prohibited_substitution: bool
+    fields: dict[str, str]
+
+
+class EvidenceNormalizedSummaryResponse(BaseModel):
+    schema_version: str
+    record_count: int
+    limitations: list[str]

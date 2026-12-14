@@ -1,4 +1,6 @@
-from datetime import date
+from datetime import date, datetime
+import json
+from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 
@@ -8,10 +10,24 @@ from schemas.component02.forecast import (
     HeatZonesResponse,
     HazardTaxonomyEntryResponse,
     HazardTaxonomyResponse,
+    EvidenceNormalizedSummaryResponse,
+    EvidenceTemporalModelResponse,
     TrailLocationResponse,
     WeatherSummary,
 )
+from schemas.component02.hazard_rule_engine import HazardRuleEngineResponse
+from schemas.component02.adaptive_fusion import AdaptiveFusionResponse
+from schemas.component02.hybrid_assessment import HybridAssessmentResponse
 from services.component02.hazard_taxonomy import HAZARD_TAXONOMY
+from services.component02.trail_hazard_knowledge_base import build_knowledge_base
+from services.component02.hazard_rule_engine import assess_trail_hazards
+from services.component02.adaptive_fusion import assess_adaptive_fusion
+from services.component02.hybrid_assessment import assess_hybrid_hazards
+from services.component02.evidence_temporal import (
+    EvidenceStatus,
+    TemporalPrecision,
+    VerificationStatus,
+)
 from services.component02.forecast_service import (
     generate_live_forecast,
     get_spatial_heat_zones,
@@ -89,4 +105,124 @@ def get_hazard_taxonomy() -> HazardTaxonomyResponse:
         )
         for entry in HAZARD_TAXONOMY.all()
     ]
-    return HazardTaxonomyResponse(version=HAZARD_TAXONOMY.version, hazards=hazards)
+    return HazardTaxonomyResponse(
+        version=HAZARD_TAXONOMY.version,
+        hazards=hazards,
+        sources=HAZARD_TAXONOMY.source_registry["sources"],
+        source_aliases=HAZARD_TAXONOMY.source_registry["aliases"],
+        feature_audit=HAZARD_TAXONOMY.feature_audit(),
+        ecological_evidence=HAZARD_TAXONOMY.ecological_evidence,
+    )
+
+
+@router.get("/hazards/knowledge-base")
+def get_hazard_knowledge_base() -> dict:
+    """Return the read-only, evidence-qualified Component 2 hazard knowledge base."""
+    return build_knowledge_base()
+
+
+@router.get(
+    "/hazards/rule-assessments",
+    response_model=HazardRuleEngineResponse,
+)
+def get_hazard_rule_assessments(
+    trail_name: str,
+    forecast_date: date,
+) -> HazardRuleEngineResponse:
+    """Evaluate configured relationship rules without changing forecast behavior."""
+    try:
+        return assess_trail_hazards(trail_name, forecast_date)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except WeatherProviderError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
+
+
+@router.get(
+    "/hazards/adaptive-fusion",
+    response_model=AdaptiveFusionResponse,
+)
+def get_adaptive_hazard_fusion(
+    trail_name: str,
+    forecast_date: date,
+) -> AdaptiveFusionResponse:
+    """Select category-specific evidence without changing forecast behavior."""
+    try:
+        return assess_adaptive_fusion(trail_name, forecast_date)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except WeatherProviderError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
+
+
+@router.get(
+    "/hazards/hybrid-assessments",
+    response_model=HybridAssessmentResponse,
+)
+def get_hybrid_hazard_assessments(
+    trail_name: str,
+    forecast_date: date,
+    hazard_id: str | None = None,
+    assessment_timestamp: datetime | None = None,
+) -> HybridAssessmentResponse:
+    """Orchestrate Phase 1-6 evidence assessments without invoking forecasts."""
+    try:
+        return assess_hybrid_hazards(
+            trail_name,
+            forecast_date,
+            hazard_id=hazard_id,
+            assessment_timestamp=assessment_timestamp,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except WeatherProviderError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
+
+
+@router.get("/evidence/temporal-model", response_model=EvidenceTemporalModelResponse)
+def get_evidence_temporal_model() -> EvidenceTemporalModelResponse:
+    return EvidenceTemporalModelResponse(
+        schema_version="phase2-1.0",
+        temporal_precision_types=[item.value for item in TemporalPrecision],
+        evidence_status_types=[item.value for item in EvidenceStatus],
+        verification_status_types=[item.value for item in VerificationStatus],
+        prohibited_substitution=True,
+        fields={
+            "record_id": "Stable normalized evidence record identifier",
+            "source_type": "Canonical source type",
+            "source_identifier": "Workbook, provider, or source dataset identifier",
+            "source_file": "Preserved source workbook filename",
+            "publication_date": "Date the source was published or reported",
+            "publication_precision": "exact, date_only, month, year, or unknown",
+            "incident_date": "Verified or approximate actual incident date",
+            "incident_precision": "exact, approximate, date_only, month, year, or unknown",
+            "incident_verification_status": "unverified, source_verified, or independently_verified",
+            "hazard_ids": "Stable taxonomy IDs",
+            "hazard_mentions": "NLP mention IDs only",
+            "verified_incident": "Whether evidence is an independently reviewable incident",
+            "evidence_status": "NLP mention, report, historical, or verified incident status",
+            "date_substitution_used": "Must remain false",
+        },
+    )
+
+
+@router.get("/evidence/normalized-summary", response_model=EvidenceNormalizedSummaryResponse)
+def get_normalized_evidence_summary() -> EvidenceNormalizedSummaryResponse:
+    repo_root = Path(__file__).resolve().parents[3]
+    json_path = repo_root / "ML_models" / "component02" / "outputs" / "normalized_evidence_records.json"
+    if not json_path.is_file():
+        return EvidenceNormalizedSummaryResponse(
+            schema_version="phase2-1.0",
+            record_count=0,
+            limitations=[
+                "Normalized evidence output has not been generated.",
+                "Run normalize_evidence_records.py without modifying the source workbooks.",
+            ],
+        )
+    with json_path.open("r", encoding="utf-8") as file:
+        data = json.load(file)
+    return EvidenceNormalizedSummaryResponse(
+        schema_version=str(data.get("schema_version", "phase2-1.0")),
+        record_count=int(data.get("record_count", 0)),
+        limitations=list(data.get("limitations", [])),
+    )

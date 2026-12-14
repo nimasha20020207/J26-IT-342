@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "evidence_rules": {
+    "default_assessment_status": "INSUFFICIENT_EVIDENCE",
+    "sighting_only_status": "SIGHTING_EVIDENCE",
+    "unsupported_status": "NOT_SUPPORTED",
+    "attack_fields_must_not_infer": true
+  },
+  "hazards": {
+    "HZ-ECO-001": {
+      "category": "High leech activity",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "No authoritative leech-presence or trail-specific ecological record is integrated."
+    },
+    "HZ-ECO-002": {
+      "category": "Wildlife encounters",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "General wildlife is credible in Sri Lanka, but no authoritative trail-specific species and sighting registry is integrated."
+    },
+    "HZ-ECO-003": {
+      "category": "Leopard sightings",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "The Sri Lankan leopard has credible national presence evidence, but no verified trail-level sighting registry is integrated."
+    },
+    "HZ-ECO-004": {
+      "category": "Sloth bear encounters",
+      "sri_lankan_presence_supported": false,
+      "trail_evidence_required": false,
+      "assessment_status": "NOT_SUPPORTED",
+      "reason": "No credible evidence supports sloth bears as a present Sri Lankan trail species; this category remains in the taxonomy but cannot be enabled for Sri Lankan assessment."
+    },
+    "HZ-ECO-005": {
+      "category": "Wild boar encounters",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Wild boar presence in Sri Lanka is credible, but no verified trail-level boar sighting registry is integrated."
+    },
+    "HZ-ECO-006": {
+      "category": "Elephant encounters",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Sri Lankan elephants are credible, but no verified trail-level encounter or exclusion-area registry is integrated."
+    },
+    "HZ-ECO-007": {
+      "category": "Monkey sightings",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Monkey presence is credible in Sri Lanka, but no deduplicated trail-level species and sighting registry is integrated."
+    },
+    "HZ-ECO-008": {
+      "category": "Snake encounters",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Snakes are present in Sri Lanka, but no verified species-level trail sighting evidence is integrated."
+    },
+    "HZ-ECO-009": {
+      "category": "Wasps and other stinging insects",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Stinging insects are present generally, but no verified nest or trail-activity registry is integrated."
+    },
+    "HZ-ECO-010": {
+      "category": "Tick and mosquito activity",
+      "sri_lankan_presence_supported": true,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "Ticks and mosquitoes are present, but no authoritative trail-level vector activity dataset is integrated."
+    },
+    "HZ-ECO-011": {
+      "category": "Toxic or irritating plants",
+      "sri_lankan_presence_supported": false,
+      "trail_evidence_required": true,
+      "assessment_status": "INSUFFICIENT_EVIDENCE",
+      "reason": "No named, credibly sourced toxic or irritating Sri Lankan plant and trail-presence registry is integrated."
+    }
+  }
+}
