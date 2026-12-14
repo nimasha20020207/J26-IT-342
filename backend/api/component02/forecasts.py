@@ -6,9 +6,12 @@ from schemas.component02.forecast import (
     ForecastRequest,
     ForecastResponse,
     HeatZonesResponse,
+    HazardTaxonomyEntryResponse,
+    HazardTaxonomyResponse,
     TrailLocationResponse,
     WeatherSummary,
 )
+from services.component02.hazard_taxonomy import HAZARD_TAXONOMY
 from services.component02.forecast_service import (
     generate_live_forecast,
     get_spatial_heat_zones,
@@ -64,3 +67,26 @@ def get_trails() -> list[TrailLocationResponse]:
     Retrieve the directory of all 15 monitored hiking trails with terrain metadata.
     """
     return get_trail_catalog()
+
+
+@router.get("/hazards/taxonomy", response_model=HazardTaxonomyResponse)
+def get_hazard_taxonomy() -> HazardTaxonomyResponse:
+    """
+    Retrieve the centralized configurable hazard taxonomy and assessment metadata.
+    """
+    hazards = [
+        HazardTaxonomyEntryResponse(
+            hazard_id=entry.hazard_id,
+            name=entry.name,
+            description=entry.description,
+            hazard_group=entry.hazard_group,
+            relevant_input_sources=list(entry.relevant_input_sources),
+            environmental_features=list(entry.environmental_features),
+            terrain_features=list(entry.terrain_features),
+            ecological_features=list(entry.ecological_features),
+            weather_dependency=entry.weather_dependency,
+            assessment_methodology=entry.assessment_methodology,
+        )
+        for entry in HAZARD_TAXONOMY.all()
+    ]
+    return HazardTaxonomyResponse(version=HAZARD_TAXONOMY.version, hazards=hazards)

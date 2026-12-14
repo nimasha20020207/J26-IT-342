@@ -113,3 +113,21 @@ class TrailLocationResponse(BaseModel):
     elevation_m: int
     slope_degrees: float
     terrain: str
+
+
+class HazardTaxonomyEntryResponse(BaseModel):
+    hazard_id: str
+    name: str
+    description: str
+    hazard_group: str
+    relevant_input_sources: list[str]
+    environmental_features: list[str]
+    terrain_features: list[str]
+    ecological_features: list[str]
+    weather_dependency: str
+    assessment_methodology: str
+
+
+class HazardTaxonomyResponse(BaseModel):
+    version: str
+    hazards: list[HazardTaxonomyEntryResponse]

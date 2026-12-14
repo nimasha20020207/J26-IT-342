@@ -28,6 +28,10 @@ Example body:
 
 `GET /health` returns the API health status.
 
+## Hazard taxonomy
+
+`GET /api/v1/hazards/taxonomy` returns the centralized Component 02 hazard taxonomy, including hazard IDs, groups, relevant sources/features, weather dependency, and assessment methodology.
+
 ## Trail weather
 
 `GET /api/v1/weather?trail_name=Pidurangala&forecast_date=2026-10-17` fetches the selected date's daily weather from Open-Meteo. The date must be today through 15 days ahead in Sri Lanka time. The response includes maximum temperature and apparent temperature, condition, maximum precipitation chance and amount, maximum wind and gusts, and noon relative humidity.

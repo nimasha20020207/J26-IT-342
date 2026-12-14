@@ -47,20 +47,19 @@
 # Target hazard categories for the Sri Lankan hiking hazard project.
 # A report can receive multiple hazard labels.
 
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+TAXONOMY_FILE = ROOT / "config" / "hazard_taxonomy.json"
+
+with TAXONOMY_FILE.open("r", encoding="utf-8") as taxonomy_file:
+    _TAXONOMY = json.load(taxonomy_file)
+
 HAZARD_CATEGORIES = [
-    "landslides",
-    "rockfalls",
-    "slippery or muddy trails",
-    "dense fog or poor visibility",
-    "high leech activity",
-    "leopard sightings",
-    "monkey sightings",
-    "bugs or wasps activity",
-    "heavy rain",
-    "strong winds",
-    "trail obstructions",
-    "no relevant hiking hazard"
-]
+    entry["name"] for entry in _TAXONOMY["hazards"]
+] + ["no relevant hiking hazard"]
 
 # Starting threshold for zero-shot multi-label classification.
 ZERO_SHOT_THRESHOLD = 0.35
